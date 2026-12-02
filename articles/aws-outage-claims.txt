@@ -1,0 +1,6 @@
+How to Claim Credits After an AWS Outage
+
+AWS publishes separate SLAs for EC2, S3, RDS and other services.
+To claim, open a support case with the outage dates, affected regions and resource IDs.
+Keep logs and monitoring screenshots as evidence of downtime.
+Credits are applied to future bills, not paid as cash.

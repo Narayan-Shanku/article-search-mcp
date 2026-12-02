@@ -1,0 +1,5 @@
+Getting Started with FastAPI
+
+FastAPI is a Python web framework for building APIs.
+It uses type hints to validate requests and generate interactive docs automatically.
+Run an app with uvicorn and open /docs to try every endpoint in the browser.

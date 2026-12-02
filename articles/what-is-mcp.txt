@@ -1,0 +1,6 @@
+What Is the Model Context Protocol?
+
+MCP is an open standard for connecting AI assistants to tools and data.
+An MCP server exposes tools, resources and prompts.
+A client such as the Claude desktop app connects to the server and lets Claude call its tools.
+Local servers usually talk to the client over stdio.

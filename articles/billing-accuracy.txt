@@ -1,0 +1,5 @@
+Catching Cloud Billing Errors
+
+Cloud bills can include duplicate charges, wrong pricing tiers or unused reserved capacity.
+Compare invoices against usage reports every month.
+Automating this check catches errors before the dispute window closes.

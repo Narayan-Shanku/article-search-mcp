@@ -1,0 +1,6 @@
+SLA Credits 101
+
+A service level agreement (SLA) promises a minimum uptime, such as 99.9 percent per month.
+When a cloud provider misses that target, customers can claim service credits.
+Credits are usually a percentage of the monthly bill for the affected service.
+Most providers require you to file the claim yourself, often within 30 to 60 days.
