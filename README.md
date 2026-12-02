@@ -1,5 +1,11 @@
 # Article Search: FastAPI + MCP mini project
 
+![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688) ![MCP](https://img.shields.io/badge/MCP-Python%20SDK%20v2-black)
+
+Ask Claude to search your own notes. This project turns a folder of text files into a tool Claude can call from chat, and the same search logic also runs as a regular web API.
+
+> "Search my articles for billing" in the Claude desktop app -> Claude calls `search_articles` -> results come from a folder on my Mac.
+
 One folder of `.txt` articles, exposed two ways:
 1. **FastAPI** - a normal web API you call over HTTP
 2. **MCP server** - a tool Claude can call from chat
@@ -101,3 +107,13 @@ mcp dev mcp_server.py
 - Add a second tool: `read_article(article_id)` using `search.get_article`.
 - Drop your own Medium drafts or notes into `articles/`.
 - Point it at another folder: add `"env": {"ARTICLES_DIR": "/path/to/folder"}` to the config.
+
+---
+
+## What I learned
+
+- **The docstring is a prompt.** `@mcp.tool()` sends the function's docstring to Claude as the tool description. Rewording it changes when and how Claude calls the tool, e.g. telling it to pass a short keyword instead of a full sentence.
+- **Type hints become the contract.** The SDK builds the tool's input schema from the function signature, so `keyword: str` is required and `limit: int = 5` is optional, with no extra code.
+- **stdio means no print().** A local MCP server talks to Claude over stdin/stdout, so a stray `print()` corrupts the protocol. Debug output goes to stderr.
+- **Keep the MCP layer thin.** All the real logic lives in `search.py`. FastAPI and MCP are just two front doors to the same function, which is the same pattern bigger MCP servers use in front of real APIs and databases.
+- **Debug from the logs.** When Claude couldn't start the server, `~/Library/Logs/Claude/mcp-server-<name>.log` showed the exact cause (a wrong Python path in the config).
